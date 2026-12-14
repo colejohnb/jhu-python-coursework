@@ -1,0 +1,4 @@
+-r requirements.txt
+pylint==4.1.3
+# Browser automation is used only for genuine MLflow UI evidence.
+playwright==1.65.2

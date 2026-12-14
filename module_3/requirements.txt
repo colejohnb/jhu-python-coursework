@@ -1,0 +1,5 @@
+psycopg[binary]
+SQLAlchemy
+Flask
+beautifulsoup4
+selenium

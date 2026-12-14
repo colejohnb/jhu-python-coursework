@@ -1,0 +1,11 @@
+# Python 3.10/3.11 use compatible wheels; newer runtimes retain the tested stack.
+pandas==2.3.3; python_version < "3.12"
+pandas==3.1.1; python_version >= "3.12"
+numpy==2.2.6; python_version < "3.12"
+numpy==2.5.4; python_version >= "3.12"
+matplotlib==3.10.8; python_version < "3.12"
+matplotlib==3.11.2; python_version >= "3.12"
+seaborn==0.13.2
+plotly==7.1.0
+dash==4.5.0
+pylint==4.1.3

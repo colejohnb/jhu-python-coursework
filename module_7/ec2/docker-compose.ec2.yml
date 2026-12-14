@@ -1,0 +1,99 @@
+services:
+  web:
+    image: ${WEB_IMAGE:-module6-web:local}
+    build: ../../module_6/src/web
+    ports:
+      - "8080:8080"
+    environment: &application_environment
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+      RABBITMQ_URL: ${RABBITMQ_URL:?Set RABBITMQ_URL}
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: ${DB_NAME:?Set DB_NAME}
+      DB_USER: ${DB_USER:?Set DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_PORT: "5672"
+      RABBITMQ_USER: ${RABBITMQ_USER:?Set RABBITMQ_USER}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD}
+    depends_on:
+      worker:
+        condition: service_healthy
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - backend
+
+  worker:
+    image: ${WORKER_IMAGE:-module6-worker:local}
+    build:
+      context: ../../module_6
+      dockerfile: src/worker/Dockerfile
+    environment:
+      <<: *application_environment
+      PYTHONPATH: /app
+    volumes:
+      - ../../module_6/src/db:/app/db:ro
+      - ../../module_6/src/data:/app/data:ro
+    # Seed first, then run the continuous consumer.
+    command: ["sh", "-c", "python /app/db/load_data.py && exec python consumer.py"]
+    depends_on:
+      db:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "consumer.py", "--healthcheck"]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+    networks:
+      - backend
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${DB_NAME:?Set DB_NAME}
+      POSTGRES_USER: ${DB_USER:?Set DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 10s
+    networks:
+      - backend
+
+  rabbitmq:
+    image: rabbitmq:4-management
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:?Set RABBITMQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Set RABBITMQ_PASSWORD}
+    ports:
+      - "127.0.0.1:15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD-SHELL", "rabbitmq-diagnostics -q ping && rabbitmq-diagnostics -q check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+      start_period: 20s
+    networks:
+      - backend
+
+volumes:
+  postgres_data:
+  rabbitmq_data:
+
+networks:
+  # Private service discovery; outbound access remains available for scraping.
+  backend:
+    driver: bridge

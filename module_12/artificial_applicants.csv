@@ -1,0 +1,3 @@
+gpa,gre,gre_v,gre_aw,ms_vs_phd,international_vs_local,predicted_probability,predicted_label,predicted_status
+3.9,330.0,165.0,4.5,1.0,1.0,0.3333881751110188,0,Rejected
+3.2,300.0,150.0,3.0,0.0,0.0,0.7134344701678348,1,Accepted

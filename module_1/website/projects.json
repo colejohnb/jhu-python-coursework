@@ -1,0 +1,93 @@
+[
+  {
+    "module": 1,
+    "title": "Personal developer website",
+    "overview": "I built a Flask site with a biography, contact information and a project portfolio. A shared Jinja template supplies the navigation.",
+    "learning": "I learned to change the layout of three pages by editing one base template.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_1"
+  },
+  {
+    "module": 2,
+    "title": "Collecting GradCafe records",
+    "overview": "I saved GradCafe pages with Selenium and parsed the HTML into structured applicant records for later analysis.",
+    "learning": "I learned to test parsing changes against saved pages without repeating the scrape.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_2"
+  },
+  {
+    "module": 3,
+    "title": "Admissions queries in PostgreSQL",
+    "overview": "I loaded applicant records into PostgreSQL and displayed the results of SQL and SQLAlchemy queries in Flask.",
+    "learning": "I learned how a unique URL and a conflict rule keep repeated imports from counting applicants twice.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_3"
+  },
+  {
+    "module": 4,
+    "title": "Testing and documentation",
+    "overview": "I added pytest coverage for the admissions site, automated checks in GitHub Actions and documented the application with Sphinx.",
+    "learning": "I learned to separate a route test from a database test so I could tell which part failed.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_4"
+  },
+  {
+    "module": 5,
+    "title": "Software assurance and secure SQL",
+    "overview": "I reviewed the admissions application with Pylint and Snyk and tightened how the application passes values to PostgreSQL.",
+    "learning": "I learned to bind query values separately from the SQL that defines the analysis.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_5"
+  },
+  {
+    "module": 6,
+    "title": "Background jobs with Docker Compose",
+    "overview": "I split the GradCafe application into a Flask service, a RabbitMQ queue, a Python worker and PostgreSQL.",
+    "learning": "I learned why a request can succeed before the worker finishes updating the data.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_6"
+  },
+  {
+    "module": 7,
+    "title": "Cloud computing on AWS",
+    "overview": "I retrieved admissions data from S3 in a SageMaker notebook and deployed the Compose application on EC2.",
+    "learning": "I learned to check the running containers separately from the public web page.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_7"
+  },
+  {
+    "module": 8,
+    "title": "Data preparation and statistics",
+    "overview": "I audited missing values and outliers, explored score correlations and exported a cleaned GradCafe dataset from a notebook.",
+    "learning": "I learned to record which values I excluded so I could explain changes in sample size.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_8"
+  },
+  {
+    "module": 9,
+    "title": "Clustering graduate programs",
+    "overview": "I turned program names into TF-IDF vectors, reduced their dimensions with PCA and used K-Means to compare GRE scores across program groups.",
+    "learning": "I learned to inspect actual program names before assigning a label to a cluster.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_9"
+  },
+  {
+    "module": 10,
+    "title": "Loan default dashboard",
+    "overview": "I built a Dash dashboard to explore default rates across borrower groups and examine how missing information affects comparisons.",
+    "learning": "I learned to check how many records support a rate before comparing groups.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_10"
+  },
+  {
+    "module": 11,
+    "title": "Tracking machine learning experiments",
+    "overview": "I extended the clustering pipeline to log runs and model artifacts in MLflow or Weights & Biases.",
+    "learning": "I learned to save the settings and fitted model together so I could trace a result back to its run.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_11"
+  },
+  {
+    "module": 12,
+    "title": "A neural network in NumPy",
+    "overview": "I implemented a two-layer network to predict admissions outcomes and plotted the mean squared error over training.",
+    "learning": "I learned to trace how a prediction error changes the weights in each layer.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_12"
+  },
+  {
+    "module": 13,
+    "title": "Deploying DistilBERT with Flask",
+    "overview": "I fine-tuned DistilBERT on admissions records without applicant comments and served predictions through Flask using the saved model.",
+    "learning": "I learned to share preprocessing between training and inference so the model sees consistent inputs.",
+    "url": "https://github.com/colejohnb/jhu-python-coursework/tree/main/module_13"
+  }
+]

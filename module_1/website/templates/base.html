@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}John Cole{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    {% block styles %}{% endblock %}
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+
+            <div class="navbar-nav ms-auto">
+
+                <a class="nav-link {% if request.endpoint == 'pages.home' %}active{% endif %}"
+                href="{{ url_for('pages.home') }}">Home</a>
+
+                <a class="nav-link {% if request.endpoint == 'pages.contact' %}active{% endif %}"
+                href="{{ url_for('pages.contact') }}">Contact</a>
+
+                <a class="nav-link {% if request.endpoint == 'pages.projects_publications' %}active{% endif %}"
+                href="{{ url_for('pages.projects_publications') }}">Projects & Publications</a>
+
+            </div>
+
+        </div>
+    </nav>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+
+</html>

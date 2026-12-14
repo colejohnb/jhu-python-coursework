@@ -1,0 +1,6 @@
+# Optional browser validation; includes the dashboard and analysis dependencies.
+-r requirements.txt
+playwright==1.64.1
+
+# After installation, install the browser: python -m playwright install chromium
+# With dashboard.py running: python validate_dashboard.py

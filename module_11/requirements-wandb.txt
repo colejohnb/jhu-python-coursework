@@ -1,0 +1,3 @@
+# Optional Phase 3 tracking backend; install alongside requirements.txt.
+-r requirements.txt
+wandb==0.31.0

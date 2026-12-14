@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Will You Get In? | GradCafe Admissions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <p class="site-name">GradCafe Admissions</p>
+            <h1>Will You Get In?</h1>
+            <p>This course project uses scraped, self-reported GradCafe data.
+               Its output is not a real admissions decision.</p>
+        </header>
+        {% if prediction %}
+        <section class="card result" aria-live="polite">
+            <h2>Prediction: {{ prediction.prediction }}</h2>
+            <p>Model score <strong>{{ '%.2f' | format(prediction.model_score) }}</strong></p>
+            <p class="muted">This score reflects the model's confidence in its predicted class.
+                It is uncalibrated for real admissions outcomes.</p>
+        </section>
+        {% endif %}
+        {% if errors.get('model') %}
+        <p class="error" role="alert">{{ errors['model'] }}</p>
+        {% endif %}
+        <form class="card" method="post" action="{{ url_for('will_you_get_in') }}">
+            <div class="form-grid">
+                {% set hints = {'Program': 'Computer Science', 'University': 'Johns Hopkins University',
+                    'term': 'Fall 2026', 'GPA': '0–4', 'GRE': '130–170 or 260–340',
+                    'GRE V': '130–170', 'GRE AW': '0–6'} %}
+                {% for key, label in fields.items() %}
+                    {% set id = 'field-' ~ loop.index %}
+                    <div>
+                        <label for="{{ id }}">{{ label }}{% if key not in required %}
+                            <span class="muted">(optional)</span>{% endif %}</label>
+                        {% if key in choices %}
+                            <select id="{{ id }}" name="{{ key }}"
+                                {% if key in required %}required{% endif %}
+                                {% if errors.get(key) %}aria-invalid="true" aria-describedby="{{ id }}-error"{% endif %}>
+                                <option value="">Select an option</option>
+                                {% for option in choices[key] %}
+                                <option value="{{ option }}" {% if values.get(key) == option %}selected{% endif %}>{{ option }}</option>
+                                {% endfor %}
+                            </select>
+                        {% else %}
+                            <input id="{{ id }}" name="{{ key }}" value="{{ values.get(key, '') }}"
+                                 placeholder="{{ hints.get(key, '') }}" maxlength="160"
+                                 {% if key in required %}required{% endif %}
+                                 {% if key in ('GPA', 'GRE', 'GRE V', 'GRE AW') %}inputmode="decimal"{% endif %}
+                                 {% if errors.get(key) %}aria-invalid="true" aria-describedby="{{ id }}-error"{% endif %}>
+                        {% endif %}
+                        {% if errors.get(key) %}
+                        <p class="error field-error" id="{{ id }}-error">{{ errors[key] }}</p>
+                        {% endif %}
+                    </div>
+                {% endfor %}
+                <div class="statement">
+                    <label for="statement">Applicant statement <span class="muted">(optional)</span></label>
+                    <textarea id="statement" name="statement" rows="2" maxlength="1000"
+                        aria-describedby="statement-help">{{ values.get('statement', '') }}</textarea>
+                    <p id="statement-help" class="muted">The baseline score excludes statements because source comments can reveal decisions.</p>
+                </div>
+            </div>
+            <button class="button" type="submit">Predict outcome</button>
+        </form>
+    </main>
+</body>
+</html>

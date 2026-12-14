@@ -1,0 +1,8 @@
+psycopg[binary]
+SQLAlchemy
+Flask
+beautifulsoup4
+selenium
+pytest
+pytest-cov
+Sphinx

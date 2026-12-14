@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GradCafe Admissions Analysis</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+</head>
+
+<body>
+
+    <main class="container">
+
+        <header class="page-header">
+
+            <div>
+                <h1>GradCafe Admissions Analysis</h1>
+
+                <p>
+                    Dynamic analysis of graduate admissions data
+                    stored in PostgreSQL, with background work handled by RabbitMQ.
+                </p>
+            </div>
+
+            <!--
+                These controls perform different operations:
+                Pull Data retrieves new GradCafe records, while
+                Update Analysis queues worker-side analytics recomputation.
+            -->
+            <div class="controls">
+
+                <form
+                    action="{{ url_for('pull_data') }}"
+                    method="post"
+                >
+                    <label>Pages to scrape
+                        <input type="number" name="max_pages" min="1" max="100" value="3" required>
+                    </label>
+                    <button
+                        type="submit"
+                        class="button"
+                        data-testid="pull-data-btn"
+                        {% if refresh_status.running %}disabled{% endif %}
+                    >
+                        Pull Data
+                    </button>
+                </form>
+
+                <form
+                    action="{{ url_for('update_analysis') }}"
+                    method="post"
+                >
+                    <button
+                        type="submit"
+                        class="button secondary"
+                        data-testid="update-analysis-btn"
+                        {% if refresh_status.running %}disabled{% endif %}
+                    >
+                        Update Analysis
+                    </button>
+                </form>
+
+            </div>
+
+        </header>
+
+
+        <!--
+            Display the current state of the background
+            GradCafe retrieval process.
+        -->
+        <div
+            class="status-message
+            {% if refresh_status.running %}status-running{% endif %}"
+        >
+            {{ refresh_status.message }}
+        </div>
+
+
+        <p class="pull-description">
+            <strong>Pull Data</strong> retrieves the newest GradCafe
+            admissions entries and adds records that are not already
+            stored in PostgreSQL.
+            <strong>Update Analysis</strong> queues analytics recomputation
+            without scraping GradCafe. Reload this page after the worker
+            completes a task to see its results.
+        </p>
+
+
+        <section class="analysis-grid">
+
+            <article class="card">
+                <h2>1. Fall 2026 Entries</h2>
+
+                <p class="result">
+                    <strong>Answer:</strong>
+                    {{ results.q1 }}
+                </p>
+
+                <p>
+                    Total number of applicant entries for the
+                    Fall 2026 term.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>2. International Applicants</h2>
+
+                <p class="result">
+                    <strong>Answer:</strong>
+                    {{ results.q2 }}
+                </p>
+
+                <p>
+                    Percentage of applicants with a usable
+                    nationality classification who are
+                    international.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>3. Average Academic Metrics</h2>
+
+                <div class="metric-list">
+                    <p><strong>Answer:</strong></p>
+                    <p>
+                        <strong>GPA:</strong>
+                        {{ results.q3_gpa }}
+                    </p>
+
+                    <p>
+                        <strong>GRE Quantitative:</strong>
+                        {{ results.q3_gre_q }}
+                    </p>
+
+                    <p>
+                        <strong>GRE Verbal:</strong>
+                        {{ results.q3_gre_v }}
+                    </p>
+
+                    <p>
+                        <strong>GRE Analytical Writing:</strong>
+                        {{ results.q3_gre_aw }}
+                    </p>
+                </div>
+
+                <p>
+                    Each average uses only applicants who supplied
+                    that specific academic metric.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>4. American Fall 2026 GPA</h2>
+
+                <p class="result">
+                    <strong>Answer:</strong>
+                    {{ results.q4 }}
+                </p>
+
+                <p>
+                    Average GPA for American applicants reporting
+                    a GPA for Fall 2026.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>5. Fall 2025 Acceptance Rate</h2>
+
+                <p class="result">
+                    <strong>Answer:</strong>
+                    {{ results.q5 }}
+                </p>
+
+                <p>
+                    Percentage of all Fall 2025 entries that
+                    indicate an acceptance.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>6. Accepted Fall 2026 GPA</h2>
+
+                <p class="result">
+                    <strong>Answer:</strong>
+                    {{ results.q6 }}
+                </p>
+
+                <p>
+                    Average GPA among accepted Fall 2026
+                    applicants who reported a GPA.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>7. Johns Hopkins Master's CS Entries</h2>
+
+                <p class="result">
+                    <strong>Answer:</strong>
+                    {{ results.q7 }}
+                </p>
+
+                <p>
+                    Master's-level Computer Science entries
+                    associated with Johns Hopkins University
+                    using the original downloaded program data.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>8. Selected CS PhD Acceptances</h2>
+
+                <p class="result">
+                    <strong>Answer:</strong>
+                    {{ results.q8 }}
+                </p>
+
+                <p>
+                    Fall 2026 accepted Computer Science PhD
+                    entries at Georgetown, MIT, Stanford, or
+                    Carnegie Mellon using the original data.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>9. LLM-Based CS PhD Acceptances</h2>
+
+                <div class="answer-area">
+                    <p class="result">
+                        <strong>Answer:</strong>
+                        {{ results.q9 }}
+                    </p>
+                    <p class="comparison">
+                        Difference from original fields:
+                        <strong>{{ results.q9_difference }}</strong>
+                    </p>
+                </div>
+
+                <p>
+                    The same analysis as Question 8 using the
+                    LLM-generated program and university fields.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>10. Fall 2026 PhD Percentage</h2>
+
+                <p class="result">
+                    <strong>Answer:</strong>
+                    {{ results.q10 }}
+                </p>
+
+                <p>
+                    Percentage of Fall 2026 applicant entries
+                    that are for PhD programs.
+                </p>
+            </article>
+
+
+            <article class="card">
+                <h2>11. GPA by Admission Outcome</h2>
+
+                <div class="comparison">
+                    <p><strong>Answer:</strong></p>
+
+                    <p>
+                        <strong>Accepted:</strong>
+                        {{ results.q11_accepted }}
+                    </p>
+
+                    <p>
+                        <strong>Rejected:</strong>
+                        {{ results.q11_rejected }}
+                    </p>
+
+                </div>
+
+                <p>
+                    Average reported GPA for accepted versus
+                    rejected Fall 2026 applicants.
+                </p>
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

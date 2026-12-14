@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Projects & Publications · John Cole{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{{ url_for('static', filename='projects.css') }}">
+{% endblock %}
+{% block content %}
+<header>
+    <p>John Cole · Johns Hopkins University</p>
+    <h1>Projects &amp; Publications</h1>
+    Modern Software Concepts in Python · Fall 2026
+</header>
+<section aria-label="Course projects">
+    {% for project in projects %}
+    <article>
+        <div>Module {{ "%02d"|format(project.module) }}</div>
+        <h2>{{ project.title }}</h2>
+        <p>{{ project.overview }}</p>
+        <p class="lesson"><strong>What I learned</strong> {{ project.learning }}</p>
+        <a href="{{ project.url }}">Module {{ project.module }} on GitHub ↗</a>
+    </article>
+    {% endfor %}
+</section>
+{% endblock %}

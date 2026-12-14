@@ -1,0 +1,20 @@
+body { margin: 0; background: #f3f6f8; color: #183149; font: 16px/1.5 system-ui, sans-serif; }
+nav.navbar { background: #172d43 !important; padding: 0; }
+nav .navbar-nav { display: flex; flex-flow: row wrap; justify-content: center; }
+nav a.nav-link { padding: 14px 10px; color: #d8e2eb; text-decoration: none; }
+nav a.active { border-bottom: 3px solid #60d5c6; color: white; }
+main { max-width: 1120px; margin: auto; padding: 0 5% 48px; box-sizing: content-box; }
+header { padding: 38px 0 30px; }
+header p, article div { color: #07685f; font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; margin: 0; }
+h1, h2 { font-family: Georgia, serif; font-weight: bold; line-height: 1.15; margin: 8px 0 12px; }
+h1 { font-size: clamp(2rem, 5vw, 3.4rem); }
+h2 { font-size: 1.55rem; }
+section { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+article { background: white; padding: 24px; border: 1px solid #d5dfe5; border-radius: 10px; display: flex; flex-direction: column; }
+article:last-child:nth-child(odd) { grid-column: 1 / -1; }
+article p { margin: 0 0 16px; }
+.lesson { border-left: 3px solid #64bbaa; padding-left: 12px; color: #385264; }
+.lesson strong { display: block; }
+article a { margin-top: auto; color: #075e88; font-weight: 600; text-underline-offset: 3px; align-self: flex-start; }
+small { color: #844309; margin-top: 6px; }
+@media (max-width: 800px) { section { grid-template-columns: 1fr; } }
